@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mayuka M - Electronics and Communication Engineering student, developer and technology enthusiast. Explore projects, skills and achievements.">
+    <meta name="theme-color" content="#080c0a">
+
+    <title>Mayuka M | Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <!-- PAGE LOADER -->
+    <div class="page-loader">
+        <div class="loader-content">
+            <div class="loader-logo">M</div>
+            <div class="loader-line">
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <nav class="navbar">
+
+            <a href="index.html" class="brand">
+                <span class="brand-symbol">M</span>
+                <span class="brand-name">PORTFOLIO<span>.</span></span>
+            </a>
+
+            <button class="menu-toggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active" aria-current="page">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" aria-label="Toggle light and dark theme">
+                    <span class="theme-icon">
+                        <i class="fas fa-sun"></i>
+                    </span>
+                </button>
+            </div>
+
+        </nav>
+
+    </header>
+
+    <main id="main-content">
+
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+
+            <div class="container hero-container">
+
+                <div class="hero-content">
+
+                    <span class="eyebrow">
+                        <span class="status-dot"></span>
+                        AVAILABLE FOR OPPORTUNITIES
+                    </span>
+
+                    <h1 class="hero-title">
+                        Hi, I'm <span class="accent-text">Mayuka M.</span>
+                        <br>
+                        I build ideas into
+                        <span class="gradient-text">reality.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        I'm an Electronics and Communication Engineering
+                        student passionate about technology, software
+                        development, electronics and intelligent systems.
+                        I enjoy transforming ideas into practical
+                        projects through continuous learning and
+                        experimentation.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a href="projects.html" class="btn btn-primary">
+                            Explore My Work
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                        <a href="contact.html" class="btn btn-secondary">
+                            Let's Connect
+                            <i class="fas fa-paper-plane"></i>
+                        </a>
+
+                    </div>
+
+                    <div class="hero-socials">
+
+                        <a href="https://github.com/Mayuka25"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/mayuka-m-9033043b2/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="mailto:mayukamani25@gmail.com"
+                           aria-label="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-visual">
+
+                    <div class="hero-image-wrapper">
+
+                        <div class="hero-image-frame">
+
+                            <img src="assets/images/mayuka.png"
+                                 alt="Portrait of Mayuka M"
+                                 class="hero-image">
+
+                        </div>
+
+                        <div class="floating-card floating-card-top">
+                            <i class="fas fa-code"></i>
+                            <span>Developer</span>
+                        </div>
+
+                        <div class="floating-card floating-card-bottom">
+                            <i class="fas fa-microchip"></i>
+                            <span>ECE Student</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-scroll">
+                <span>SCROLL TO EXPLORE</span>
+                <i class="fas fa-arrow-down"></i>
+            </div>
+
+        </section>
+
+        <!-- QUICK STATS -->
+        <section class="stats-section">
+
+            <div class="container">
+
+                <div class="stats-grid">
+
+                    <div class="stat-card reveal">
+                        <span class="stat-number">8.05</span>
+                        <span class="stat-label">First-Year CGPA</span>
+                    </div>
+
+                    <div class="stat-card reveal">
+                        <span class="stat-number">15+</span>
+                        <span class="stat-label">Projects & Builds</span>
+                    </div>
+
+                    <div class="stat-card reveal">
+                        <span class="stat-number">8+</span>
+                        <span class="stat-label">Technical Events</span>
+                    </div>
+
+                    <div class="stat-card reveal">
+                        <span class="stat-number">ECE</span>
+                        <span class="stat-label">Engineering</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- INTRODUCTION -->
+        <section class="intro-section">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="eyebrow">A LITTLE ABOUT ME</span>
+
+                    <h2>
+                        Curiosity drives me.
+                        <span class="accent-text">Creation defines me.</span>
+                    </h2>
+
+                    <p>
+                        I believe in learning by building.
+                        From programming applications to exploring
+                        electronics and AI-based solutions, I enjoy
+                        understanding how technology works and
+                        finding ways to make ideas useful.
+                    </p>
+
+                    <a href="about.html" class="text-link">
+                        More About Me
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOCUS AREAS -->
+        <section class="focus-section">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="eyebrow">WHAT I EXPLORE</span>
+
+                    <h2>
+                        Areas of <span class="accent-text">Focus.</span>
+                    </h2>
+
+                    <p>
+                        Exploring different areas of technology
+                        and developing skills through practical work.
+                    </p>
+
+                </div>
+
+                <div class="focus-grid">
+
+                    <div class="focus-card reveal">
+
+                        <div class="focus-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+
+                        <h3>Software Development</h3>
+
+                        <p>
+                            Building responsive websites and
+                            practical applications using modern
+                            web technologies and programming.
+                        </p>
+
+                        <div class="focus-tags">
+                            <span>Python</span>
+                            <span>Java</span>
+                            <span>Web</span>
+                        </div>
+
+                    </div>
+
+                    <div class="focus-card reveal">
+
+                        <div class="focus-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+
+                        <h3>Electronics & Communication</h3>
+
+                        <p>
+                            Exploring digital electronics,
+                            communication systems, circuit concepts
+                            and hardware-based solutions.
+                        </p>
+
+                        <div class="focus-tags">
+                            <span>ECE</span>
+                            <span>Digital Electronics</span>
+                            <span>Circuits</span>
+                        </div>
+
+                    </div>
+
+                    <div class="focus-card reveal">
+
+                        <div class="focus-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+
+                        <h3>AI & Innovation</h3>
+
+                        <p>
+                            Exploring intelligent systems,
+                            automation concepts and innovative
+                            solutions through projects and
+                            hackathon experiences.
+                        </p>
+
+                        <div class="focus-tags">
+                            <span>Agentic AI</span>
+                            <span>Automation</span>
+                            <span>Innovation</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FEATURED PROJECTS -->
+        <section class="featured-projects-section">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="eyebrow">SELECTED WORK</span>
+
+                    <h2>
+                        Featured <span class="accent-text">Projects.</span>
+                    </h2>
+
+                    <p>
+                        A few projects that reflect my learning,
+                        creativity and interest in building
+                        practical solutions.
+                    </p>
+
+                </div>
+
+                <div class="featured-grid">
+
+                    <!-- SENTINEL AI -->
+                    <article class="featured-card reveal">
+
+                        <div class="featured-visual">
+                            <div class="featured-art">
+                                <i class="fas fa-robot"></i>
+                            </div>
+
+                            <span class="featured-number">01</span>
+                        </div>
+
+                        <div class="featured-content">
+
+                            <span class="project-category">
+                                AGENTIC AI
+                            </span>
+
+                            <h3>SENTINEL AI</h3>
+
+                            <p>
+                                An Agentic AI-powered factory command
+                                centre concept exploring intelligent
+                                coordination, autonomous workflows
+                                and multi-agent operations.
+                            </p>
+
+                            <div class="project-tags">
+                                <span>Next.js</span>
+                                <span>React</span>
+                                <span>Agentic AI</span>
+                            </div>
+
+                            <a href="https://sentinel-ai-agent-sigma.vercel.app/"
+                               class="project-link"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Explore Live Project
+                                <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <!-- NOTEFLOW -->
+                    <article class="featured-card reveal">
+
+                        <div class="featured-visual">
+                            <div class="featured-art">
+                                <i class="fas fa-note-sticky"></i>
+                            </div>
+
+                            <span class="featured-number">02</span>
+                        </div>
+
+                        <div class="featured-content">
+
+                            <span class="project-category">
+                                FULL-STACK DEVELOPMENT
+                            </span>
+
+                            <h3>NoteFlow</h3>
+
+                            <p>
+                                A note management application with
+                                user authentication, persistent notes,
+                                editing, favourites, pinning,
+                                customization and search features.
+                            </p>
+
+                            <div class="project-tags">
+                                <span>Python</span>
+                                <span>Flask</span>
+                                <span>PostgreSQL</span>
+                            </div>
+
+                            <a href="https://github.com/Mayuka25/NoteFlow"
+                               class="project-link"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                View on GitHub
+                                <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <!-- BREWRATE -->
+                    <article class="featured-card reveal">
+
+                        <div class="featured-visual">
+                            <div class="featured-art">
+                                <i class="fas fa-star"></i>
+                            </div>
+
+                            <span class="featured-number">03</span>
+                        </div>
+
+                        <div class="featured-content">
+
+                            <span class="project-category">
+                                WEB DEVELOPMENT
+                            </span>
+
+                            <h3>BrewRate</h3>
+
+                            <p>
+                                A coffee rating platform featuring
+                                star ratings, average scores,
+                                category filtering, sorting and
+                                a top-rated leaderboard.
+                            </p>
+
+                            <div class="project-tags">
+                                <span>Flask</span>
+                                <span>SQLite</span>
+                                <span>JavaScript</span>
+                            </div>
+
+                            <a href="https://github.com/Mayuka25/BrewRate-Coffee-Rating-App"
+                               class="project-link"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                View on GitHub
+                                <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="section-footer">
+
+                    <a href="projects.html" class="btn btn-secondary">
+                        View All Projects
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CTA -->
+        <section class="home-cta">
+
+            <div class="container">
+
+                <div class="cta-box">
+
+                    <div class="cta-decoration"></div>
+
+                    <span class="eyebrow">LET'S CONNECT</span>
+
+                    <h2>
+                        Let's create something
+                        <span class="accent-text">meaningful.</span>
+                    </h2>
+
+                    <p>
+                        Interested in collaborating, sharing ideas
+                        or discussing opportunities? I'd love to
+                        connect.
+                    </p>
+
+                    <a href="contact.html" class="btn btn-primary">
+                        Get In Touch
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="brand">
+                    <span class="brand-symbol">M</span>
+                    <span class="brand-name">PORTFOLIO<span>.</span></span>
+                </a>
+
+                <p>
+                    Electronics & Communication Engineering Student
+                </p>
+
+            </div>
+
+            
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span class="current-year"></span>
+                Mayuka M. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <button class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+</body>
+</html>
