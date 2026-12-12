@@ -1,83 +1,152 @@
 /* =========================================================
    MAYUKA M | PERSONAL PORTFOLIO
-   Main JavaScript
+   Complete Main JavaScript
 ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
+
+    /* ================= CONFIGURATION ================= */
+
+    const CONFIG = {
+        email: "mayukamani25@gmail.com",
+        typingSpeed: 90,
+        deletingSpeed: 50,
+        pauseDuration: 1500,
+        particleCount: 65
+    };
 
     const prefersReducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches;
 
 
-    /* =====================================================
-       PAGE LOADER
-    ===================================================== */
+    /* ================= PAGE LOADER ================= */
 
     const pageLoader = document.querySelector(".page-loader");
 
     function hideLoader() {
-        pageLoader?.classList.add("loaded");
+        if (pageLoader) {
+            pageLoader.classList.add("loaded");
+        }
     }
 
-    window.addEventListener("load", hideLoader, { once: true });
+    window.addEventListener("load", hideLoader);
 
-    if (document.readyState === "complete") {
-        hideLoader();
-    } else {
-        setTimeout(hideLoader, 2500);
+    setTimeout(hideLoader, 2500);
+
+
+    /* ================= CURRENT YEAR ================= */
+
+    const currentYear = document.querySelector("#current-year");
+
+    if (currentYear) {
+        currentYear.textContent = new Date().getFullYear();
     }
 
 
-    /* =====================================================
-       CURRENT YEAR
-    ===================================================== */
+    /* ================= THEME TOGGLE ================= */
 
-    document.querySelectorAll(".current-year").forEach(element => {
-        element.textContent = new Date().getFullYear();
-    });
+    const themeToggle = document.querySelector(
+        "#theme-toggle, .theme-toggle"
+    );
 
+    const savedTheme = localStorage.getItem("mayuka-theme");
 
-    /* =====================================================
-       MOBILE NAVIGATION
-    ===================================================== */
+    function applyTheme(theme) {
 
-    const menuToggle = document.querySelector(".menu-toggle");
-    const navLinks = document.querySelector(".nav-links");
+        document.body.classList.toggle(
+            "light-theme",
+            theme === "light"
+        );
 
-    function closeMenu() {
-        if (!menuToggle || !navLinks) return;
+        document.body.dataset.theme = theme;
 
-        navLinks.classList.remove("open");
+        if (themeToggle) {
 
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-    }
+            themeToggle.innerHTML =
+                theme === "light" ? "☾" : "☀";
 
-    if (menuToggle && navLinks) {
-
-        menuToggle.addEventListener("click", () => {
-
-            const isOpen = navLinks.classList.toggle("open");
-
-            menuToggle.setAttribute("aria-expanded", String(isOpen));
-
-            menuToggle.setAttribute(
+            themeToggle.setAttribute(
                 "aria-label",
-                isOpen ? "Close navigation menu" : "Open navigation menu"
+                theme === "light"
+                    ? "Switch to dark theme"
+                    : "Switch to light theme"
             );
+
+            themeToggle.setAttribute(
+                "aria-pressed",
+                theme === "light" ? "true" : "false"
+            );
+        }
+
+        localStorage.setItem("mayuka-theme", theme);
+    }
+
+    applyTheme(savedTheme || "dark");
+
+    if (themeToggle) {
+
+        themeToggle.addEventListener("click", () => {
+
+            const isLight = document.body.classList.contains(
+                "light-theme"
+            );
+
+            applyTheme(isLight ? "dark" : "light");
 
         });
 
-        navLinks.querySelectorAll("a").forEach(link => {
+    }
+
+
+    /* ================= MOBILE NAVIGATION ================= */
+
+    const menuToggle = document.querySelector(
+        "#menu-toggle, .menu-toggle"
+    );
+
+    const navigation = document.querySelector(
+        "#main-navigation, .nav-links, .main-nav, .main-navigation"
+    );
+
+    function closeMenu() {
+
+        if (!menuToggle || !navigation) return;
+
+        navigation.classList.remove("open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.innerHTML = "☰";
+
+    }
+
+    if (menuToggle && navigation) {
+
+        menuToggle.addEventListener("click", () => {
+
+            const isOpen = navigation.classList.toggle("open");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                isOpen ? "true" : "false"
+            );
+
+            menuToggle.innerHTML = isOpen ? "✕" : "☰";
+
+        });
+
+        navigation.querySelectorAll("a").forEach(link => {
+
             link.addEventListener("click", closeMenu);
+
         });
 
         document.addEventListener("click", event => {
 
             if (
-                !menuToggle.contains(event.target) &&
-                !navLinks.contains(event.target)
+                !navigation.contains(event.target) &&
+                !menuToggle.contains(event.target)
             ) {
                 closeMenu();
             }
@@ -92,113 +161,113 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
-        window.addEventListener("resize", () => {
-
-            if (window.innerWidth > 768) {
-                closeMenu();
-            }
-
-        });
-
     }
 
 
-    /* =====================================================
-       DARK / LIGHT THEME
-    ===================================================== */
+    /* ================= ACTIVE NAVIGATION ================= */
 
-    const themeToggle = document.querySelector(".theme-toggle");
-    const themeIcon = document.querySelector(".theme-icon");
+    const navLinks = document.querySelectorAll(".nav-link");
 
-    const savedTheme = localStorage.getItem("portfolio-theme");
+    const currentPage = window.location.pathname
+        .split("/")
+        .pop()
+        .toLowerCase() || "index.html";
 
-    document.body.classList.toggle(
-        "light-theme",
-        savedTheme === "light"
-    );
+    navLinks.forEach(link => {
 
-    function updateThemeIcon() {
+        const linkPage = link.getAttribute("href");
 
-        const isLight = document.body.classList.contains("light-theme");
+        if (!linkPage) return;
 
-        if (themeIcon) {
-            themeIcon.textContent = isLight ? "☾" : "☀";
+        const normalizedLink = linkPage
+            .split("/")
+            .pop()
+            .toLowerCase();
+
+        if (normalizedLink === currentPage) {
+
+            link.classList.add("active");
+
+            link.setAttribute("aria-current", "page");
+
+        } else {
+
+            link.classList.remove("active");
+
+            link.removeAttribute("aria-current");
+
         }
-
-        themeToggle?.setAttribute(
-            "aria-label",
-            isLight ? "Switch to dark theme" : "Switch to light theme"
-        );
-
-    }
-
-    updateThemeIcon();
-
-    themeToggle?.addEventListener("click", () => {
-
-        document.body.classList.toggle("light-theme");
-
-        const currentTheme = document.body.classList.contains("light-theme")
-            ? "light"
-            : "dark";
-
-        localStorage.setItem("portfolio-theme", currentTheme);
-
-        updateThemeIcon();
 
     });
 
 
-    /* =====================================================
-       TYPING ANIMATION
-    ===================================================== */
+    /* ================= TYPING ANIMATION ================= */
 
     const typedText = document.querySelector(".typed-text");
 
     if (typedText && !prefersReducedMotion) {
 
-        const words = [
-            "Electronics & Technology",
-            "Engineering Concepts",
-            "Creative Projects",
-            "Continuous Learning"
+        const phrases = [
+            "Electronics & Communication Engineer",
+            "VLSI Enthusiast",
+            "Web Developer",
+            "Creative Problem Solver"
         ];
 
-        let wordIndex = 0;
+        let phraseIndex = 0;
         let characterIndex = 0;
         let deleting = false;
 
         function typeEffect() {
 
-            const currentWord = words[wordIndex];
+            const currentPhrase = phrases[phraseIndex];
 
-            if (deleting) {
-                characterIndex--;
-            } else {
+            if (!deleting) {
+
+                typedText.textContent = currentPhrase.substring(
+                    0,
+                    characterIndex + 1
+                );
+
                 characterIndex++;
+
+                if (characterIndex === currentPhrase.length) {
+
+                    deleting = true;
+
+                    setTimeout(typeEffect, CONFIG.pauseDuration);
+
+                    return;
+
+                }
+
+                setTimeout(typeEffect, CONFIG.typingSpeed);
+
+            } else {
+
+                typedText.textContent = currentPhrase.substring(
+                    0,
+                    characterIndex - 1
+                );
+
+                characterIndex--;
+
+                if (characterIndex === 0) {
+
+                    deleting = false;
+
+                    phraseIndex =
+                        (phraseIndex + 1) % phrases.length;
+
+                    setTimeout(typeEffect, 400);
+
+                    return;
+
+                }
+
+                setTimeout(typeEffect, CONFIG.deletingSpeed);
+
             }
-
-            typedText.textContent = currentWord.substring(
-                0,
-                characterIndex
-            );
-
-            let delay = deleting ? 35 : 65;
-
-            if (!deleting && characterIndex === currentWord.length) {
-
-                deleting = true;
-                delay = 1300;
-
-            } else if (deleting && characterIndex === 0) {
-
-                deleting = false;
-                wordIndex = (wordIndex + 1) % words.length;
-                delay = 350;
-
-            }
-
-            setTimeout(typeEffect, delay);
 
         }
 
@@ -207,142 +276,88 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================================
-       PROJECT FILTER
-    ===================================================== */
+    /* ================= SCROLL REVEAL ================= */
 
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const projectCards = document.querySelectorAll(".project-card");
+    const revealElements = document.querySelectorAll(
+        ".reveal, .focus-card, .project-card, .featured-card, " +
+        ".skill-category, .interest-card, .timeline-item, " +
+        ".fact-item, .contact-item"
+    );
 
-    filterButtons.forEach(button => {
+    if ("IntersectionObserver" in window && !prefersReducedMotion) {
 
-        button.addEventListener("click", () => {
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
 
-            const selectedFilter = button.dataset.filter;
+                entries.forEach(entry => {
 
-            filterButtons.forEach(item => {
+                    if (entry.isIntersecting) {
 
-                item.classList.remove("active");
-                item.setAttribute("aria-pressed", "false");
+                        entry.target.classList.add("active");
 
-            });
+                        observer.unobserve(entry.target);
 
-            button.classList.add("active");
-            button.setAttribute("aria-pressed", "true");
+                    }
 
-            projectCards.forEach(card => {
+                });
 
-                const category = card.dataset.category;
-
-                const shouldShow =
-                    selectedFilter === "all" ||
-                    selectedFilter === category;
-
-                card.classList.toggle("hidden", !shouldShow);
-
-            });
-
-            const visibleCount = [...projectCards].filter(card => {
-                return !card.classList.contains("hidden");
-            }).length;
-
-            const countElement = document.querySelector(
-                ".project-count span"
-            );
-
-            if (countElement) {
-                countElement.textContent = visibleCount;
+            },
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -35px 0px"
             }
+        );
+
+        revealElements.forEach(element => {
+
+            element.classList.add("reveal");
+
+            revealObserver.observe(element);
 
         });
 
-    });
+    } else {
 
+        revealElements.forEach(element => {
 
-    /* =====================================================
-       CONTACT FORM
-    ===================================================== */
-
-    const contactForm = document.querySelector("#contact-form");
-
-    if (contactForm) {
-
-        contactForm.addEventListener("submit", event => {
-
-            event.preventDefault();
-
-            if (!contactForm.reportValidity()) {
-                return;
-            }
-
-            const name = document.querySelector("#name")?.value.trim();
-            const email = document.querySelector("#email")?.value.trim();
-            const subject = document.querySelector("#subject")?.value.trim();
-            const message = document.querySelector("#message")?.value.trim();
-
-            const formStatus = document.querySelector(
-                "#form-status, .form-status"
-            );
-
-            if (!name || !email || !subject || !message) {
-
-                if (formStatus) {
-                    formStatus.textContent = "Please fill in all fields.";
-                }
-
-                return;
-            }
-
-            const recipient = "mayukamani25@gmail.com";
-
-            const emailSubject = encodeURIComponent(subject);
-
-            const emailBody = encodeURIComponent(
-                `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
-            );
-
-            const gmailURL =
-                `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}` +
-                `&su=${emailSubject}&body=${emailBody}`;
-
-            if (formStatus) {
-                formStatus.textContent =
-                    "Opening Gmail to send your message...";
-            }
-
-            window.open(
-                gmailURL,
-                "_blank",
-                "noopener,noreferrer"
-            );
+            element.classList.add("active");
 
         });
 
     }
 
 
-    /* =====================================================
-       BACK TO TOP
-    ===================================================== */
+    /* ================= BACK TO TOP ================= */
 
-    const backToTop = document.querySelector(".back-to-top");
+    const backToTop = document.querySelector(
+        ".back-to-top"
+    );
 
-    if (backToTop) {
+    function updateBackToTop() {
 
-        function updateBackToTop() {
+        if (!backToTop) return;
 
-            backToTop.classList.toggle(
-                "visible",
-                window.scrollY > 400
-            );
+        if (window.scrollY > 400) {
+
+            backToTop.classList.add("visible");
+
+        } else {
+
+            backToTop.classList.remove("visible");
 
         }
 
-        window.addEventListener("scroll", updateBackToTop, {
-            passive: true
-        });
+    }
 
-        updateBackToTop();
+    window.addEventListener(
+        "scroll",
+        updateBackToTop,
+        { passive: true }
+    );
+
+    updateBackToTop();
+
+    if (backToTop) {
 
         backToTop.addEventListener("click", () => {
 
@@ -356,87 +371,104 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================================
-       SCROLL REVEAL
-    ===================================================== */
+    /* ================= PROJECT FILTERING ================= */
 
-    const revealElements = document.querySelectorAll(
-        ".reveal, .focus-card, .featured-card, .project-card, " +
-        ".skill-category, .interest-card, .timeline-item, " +
-        ".contact-item, .contact-card"
+    const filterButtons = document.querySelectorAll(
+        ".filter-btn"
     );
 
-    if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    const projectCards = document.querySelectorAll(
+        ".project-card"
+    );
 
-        const revealObserver = new IntersectionObserver(
-            (entries, observer) => {
+    filterButtons.forEach(button => {
 
-                entries.forEach(entry => {
+        button.addEventListener("click", () => {
 
-                    if (entry.isIntersecting) {
+            const selectedFilter = (
+                button.dataset.filter || "all"
+            ).toLowerCase();
 
-                        entry.target.classList.add("visible");
+            filterButtons.forEach(filter => {
 
-                        observer.unobserve(entry.target);
+                filter.classList.remove("active");
 
-                    }
+                filter.setAttribute("aria-pressed", "false");
 
-                });
+            });
 
-            },
-            {
-                threshold: 0.12,
-                rootMargin: "0px 0px -40px 0px"
-            }
+            button.classList.add("active");
+
+            button.setAttribute("aria-pressed", "true");
+
+            projectCards.forEach(card => {
+
+                const category = (
+                    card.dataset.category || "all"
+                ).toLowerCase();
+
+                const matches =
+                    selectedFilter === "all" ||
+                    category === selectedFilter;
+
+                card.classList.toggle("hidden", !matches);
+
+            });
+
+            updateProjectCount();
+
+        });
+
+    });
+
+    function updateProjectCount() {
+
+        const projectCount = document.querySelector(
+            ".project-count"
         );
 
-        revealElements.forEach(element => {
+        if (!projectCount) return;
 
-            element.classList.add("reveal");
-            revealObserver.observe(element);
+        const visibleProjects = document.querySelectorAll(
+            ".project-card:not(.hidden)"
+        ).length;
 
-        });
-
-    } else {
-
-        revealElements.forEach(element => {
-            element.classList.add("visible");
-        });
+        projectCount.textContent =
+            `${visibleProjects} project${visibleProjects !== 1 ? "s" : ""} displayed`;
 
     }
 
+    updateProjectCount();
 
-    /* =====================================================
-       CURSOR GLOW
-    ===================================================== */
 
-    const cursorGlow = document.querySelector(".cursor-glow");
+    /* ================= CURSOR GLOW ================= */
 
-    if (
-        cursorGlow &&
-        window.matchMedia("(pointer: fine)").matches &&
-        !prefersReducedMotion
-    ) {
+    const cursorGlow = document.querySelector(
+        ".cursor-glow"
+    );
+
+    if (cursorGlow && !prefersReducedMotion) {
 
         let mouseX = 0;
         let mouseY = 0;
-
         let glowX = 0;
         let glowY = 0;
 
-        document.addEventListener("mousemove", event => {
+        window.addEventListener("mousemove", event => {
 
             mouseX = event.clientX;
             mouseY = event.clientY;
 
-        });
+        }, { passive: true });
 
         function animateGlow() {
 
             glowX += (mouseX - glowX) * 0.12;
+
             glowY += (mouseY - glowY) * 0.12;
 
             cursorGlow.style.left = `${glowX}px`;
+
             cursorGlow.style.top = `${glowY}px`;
 
             requestAnimationFrame(animateGlow);
@@ -448,217 +480,417 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================================
-       PARTICLE BACKGROUND
-    ===================================================== */
+    /* ================= PARTICLE BACKGROUND ================= */
 
-    const canvas = document.querySelector("#particle-canvas");
+    const canvas = document.querySelector(
+        "#particle-canvas"
+    );
 
-    if (canvas && !prefersReducedMotion) {
+    if (
+        canvas &&
+        canvas.getContext &&
+        !prefersReducedMotion
+    ) {
 
         const ctx = canvas.getContext("2d");
 
-        if (ctx) {
+        let particles = [];
 
-            let particles = [];
-            let animationFrame;
+        let animationFrame;
 
-            let width = window.innerWidth;
-            let height = window.innerHeight;
+        let canvasWidth = 0;
+        let canvasHeight = 0;
 
-            const connectionDistance = 120;
+        const mouse = {
+            x: null,
+            y: null,
+            radius: 120
+        };
 
-            function getParticleCount() {
+        function resizeCanvas() {
 
-                return Math.min(
-                    65,
-                    Math.max(
-                        20,
-                        Math.floor((width * height) / 18000)
-                    )
-                );
+            const pixelRatio = Math.min(
+                window.devicePixelRatio || 1,
+                2
+            );
 
-            }
+            canvasWidth = window.innerWidth;
 
-            function resizeCanvas() {
+            canvasHeight = window.innerHeight;
 
-                width = window.innerWidth;
-                height = window.innerHeight;
+            canvas.width = canvasWidth * pixelRatio;
 
-                const pixelRatio = Math.min(
-                    window.devicePixelRatio || 1,
-                    2
-                );
+            canvas.height = canvasHeight * pixelRatio;
 
-                canvas.width = width * pixelRatio;
-                canvas.height = height * pixelRatio;
+            canvas.style.width = `${canvasWidth}px`;
 
-                canvas.style.width = `${width}px`;
-                canvas.style.height = `${height}px`;
+            canvas.style.height = `${canvasHeight}px`;
 
-                ctx.setTransform(
-                    pixelRatio,
-                    0,
-                    0,
-                    pixelRatio,
-                    0,
-                    0
-                );
+            ctx.setTransform(
+                pixelRatio,
+                0,
+                0,
+                pixelRatio,
+                0,
+                0
+            );
 
-            }
+            createParticles();
 
+        }
 
-            class Particle {
+        function createParticles() {
 
-                constructor() {
+            particles = [];
 
-                    this.x = Math.random() * width;
-                    this.y = Math.random() * height;
+            const count = Math.min(
+                CONFIG.particleCount,
+                Math.floor(
+                    (canvasWidth * canvasHeight) / 18000
+                )
+            );
 
-                    this.size = Math.random() * 1.7 + 0.5;
+            for (let i = 0; i < count; i++) {
 
-                    this.speedX = (Math.random() - 0.5) * 0.4;
-                    this.speedY = (Math.random() - 0.5) * 0.4;
+                particles.push({
 
-                    this.opacity = Math.random() * 0.5 + 0.2;
+                    x: Math.random() * canvasWidth,
 
-                }
+                    y: Math.random() * canvasHeight,
 
-                update() {
+                    size: Math.random() * 2 + 0.5,
 
-                    this.x += this.speedX;
-                    this.y += this.speedY;
+                    speedX: (Math.random() - 0.5) * 0.5,
 
-                    if (this.x < 0 || this.x > width) {
-                        this.speedX *= -1;
-                    }
+                    speedY: (Math.random() - 0.5) * 0.5,
 
-                    if (this.y < 0 || this.y > height) {
-                        this.speedY *= -1;
-                    }
-
-                }
-
-                draw() {
-
-                    ctx.beginPath();
-
-                    ctx.arc(
-                        this.x,
-                        this.y,
-                        this.size,
-                        0,
-                        Math.PI * 2
-                    );
-
-                    ctx.fillStyle =
-                        `rgba(139, 255, 156, ${this.opacity})`;
-
-                    ctx.fill();
-
-                }
-
-            }
-
-
-            function createParticles() {
-
-                particles = [];
-
-                const particleCount = getParticleCount();
-
-                for (let i = 0; i < particleCount; i++) {
-                    particles.push(new Particle());
-                }
-
-            }
-
-
-            function connectParticles() {
-
-                for (let i = 0; i < particles.length; i++) {
-
-                    for (let j = i + 1; j < particles.length; j++) {
-
-                        const dx = particles[i].x - particles[j].x;
-                        const dy = particles[i].y - particles[j].y;
-
-                        const distance = Math.sqrt(dx * dx + dy * dy);
-
-                        if (distance < connectionDistance) {
-
-                            const opacity =
-                                0.15 * (1 - distance / connectionDistance);
-
-                            ctx.beginPath();
-
-                            ctx.moveTo(
-                                particles[i].x,
-                                particles[i].y
-                            );
-
-                            ctx.lineTo(
-                                particles[j].x,
-                                particles[j].y
-                            );
-
-                            ctx.strokeStyle =
-                                `rgba(139, 255, 156, ${opacity})`;
-
-                            ctx.lineWidth = 0.6;
-                            ctx.stroke();
-
-                        }
-
-                    }
-
-                }
-
-            }
-
-
-            function animateParticles() {
-
-                ctx.clearRect(0, 0, width, height);
-
-                particles.forEach(particle => {
-
-                    particle.update();
-                    particle.draw();
+                    opacity: Math.random() * 0.5 + 0.2
 
                 });
 
-                connectParticles();
+            }
 
-                animationFrame = requestAnimationFrame(
-                    animateParticles
+        }
+
+        function drawParticles() {
+
+            ctx.clearRect(
+                0,
+                0,
+                canvasWidth,
+                canvasHeight
+            );
+
+            const particleColor = getComputedStyle(
+                document.body
+            ).getPropertyValue("--primary-light").trim() || "#4ade80";
+
+            particles.forEach((particle, index) => {
+
+                particle.x += particle.speedX;
+
+                particle.y += particle.speedY;
+
+                if (particle.x < 0 || particle.x > canvasWidth) {
+                    particle.speedX *= -1;
+                }
+
+                if (particle.y < 0 || particle.y > canvasHeight) {
+                    particle.speedY *= -1;
+                }
+
+                if (mouse.x !== null && mouse.y !== null) {
+
+                    const dx = particle.x - mouse.x;
+
+                    const dy = particle.y - mouse.y;
+
+                    const distance = Math.sqrt(
+                        dx * dx + dy * dy
+                    );
+
+                    if (distance < mouse.radius && distance > 0) {
+
+                        const force = (mouse.radius - distance) / mouse.radius;
+
+                        particle.x += (dx / distance) * force * 1.5;
+
+                        particle.y += (dy / distance) * force * 1.5;
+
+                    }
+
+                }
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    particle.x,
+                    particle.y,
+                    particle.size,
+                    0,
+                    Math.PI * 2
                 );
+
+                ctx.fillStyle = particleColor;
+
+                ctx.globalAlpha = particle.opacity;
+
+                ctx.fill();
+
+                ctx.globalAlpha = 1;
+
+                for (
+                    let j = index + 1;
+                    j < particles.length;
+                    j++
+                ) {
+
+                    const other = particles[j];
+
+                    const dx = particle.x - other.x;
+
+                    const dy = particle.y - other.y;
+
+                    const distance = Math.sqrt(
+                        dx * dx + dy * dy
+                    );
+
+                    if (distance < 110) {
+
+                        ctx.beginPath();
+
+                        ctx.moveTo(particle.x, particle.y);
+
+                        ctx.lineTo(other.x, other.y);
+
+                        ctx.strokeStyle = particleColor;
+
+                        ctx.globalAlpha =
+                            (1 - distance / 110) * 0.18;
+
+                        ctx.lineWidth = 0.6;
+
+                        ctx.stroke();
+
+                        ctx.globalAlpha = 1;
+
+                    }
+
+                }
+
+            });
+
+        }
+
+        function animateParticles() {
+
+            drawParticles();
+
+            animationFrame = requestAnimationFrame(
+                animateParticles
+            );
+
+        }
+
+        window.addEventListener(
+            "resize",
+            resizeCanvas,
+            { passive: true }
+        );
+
+        window.addEventListener("mousemove", event => {
+
+            mouse.x = event.clientX;
+
+            mouse.y = event.clientY;
+
+        }, { passive: true });
+
+        window.addEventListener("mouseout", event => {
+
+            if (!event.relatedTarget) {
+
+                mouse.x = null;
+
+                mouse.y = null;
 
             }
 
+        });
 
-            function handleResize() {
+        resizeCanvas();
+
+        animateParticles();
+
+        document.addEventListener("visibilitychange", () => {
+
+            if (document.hidden) {
 
                 cancelAnimationFrame(animationFrame);
 
-                resizeCanvas();
-                createParticles();
+            } else {
 
                 animateParticles();
 
             }
 
-
-            resizeCanvas();
-            createParticles();
-            animateParticles();
-
-            window.addEventListener("resize", handleResize, {
-                passive: true
-            });
-
-        }
+        });
 
     }
+
+
+    /* ================= CONTACT FORM ================= */
+
+    const contactForm = document.querySelector(
+        "#contact-form, .contact-form"
+    );
+
+    const formStatus = document.querySelector(
+        "#form-status, .form-status"
+    );
+
+    if (contactForm) {
+
+        contactForm.addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            if (!contactForm.checkValidity()) {
+
+                contactForm.reportValidity();
+
+                return;
+
+            }
+
+            const formData = new FormData(contactForm);
+
+            const name = (
+                formData.get("name") ||
+                formData.get("fullName") ||
+                ""
+            ).trim();
+
+            const email = (
+                formData.get("email") || ""
+            ).trim();
+
+            const subject = (
+                formData.get("subject") ||
+                "Portfolio Contact Message"
+            ).trim();
+
+            const message = (
+                formData.get("message") || ""
+            ).trim();
+
+            if (!name || !email || !message) {
+
+                if (formStatus) {
+
+                    formStatus.textContent =
+                        "Please fill in all required fields.";
+
+                }
+
+                return;
+
+            }
+
+            if (formStatus) {
+
+                formStatus.textContent =
+                    "Opening your email application...";
+
+            }
+
+            const emailSubject = encodeURIComponent(
+                `${subject} - ${name}`
+            );
+
+            const emailBody = encodeURIComponent(
+                `Hello Mayuka,\n\n` +
+                `Name: ${name}\n` +
+                `Email: ${email}\n\n` +
+                `Message:\n${message}`
+            );
+
+            const mailtoLink =
+                `mailto:${CONFIG.email}` +
+                `?subject=${emailSubject}` +
+                `&body=${emailBody}`;
+
+            window.location.href = mailtoLink;
+
+        });
+
+    }
+
+
+    /* ================= EXTERNAL LINKS ================= */
+
+    document.querySelectorAll(
+        'a[target="_blank"]'
+    ).forEach(link => {
+
+        link.setAttribute("rel", "noopener noreferrer");
+
+    });
+
+
+    /* ================= IMAGE LOADING ================= */
+
+    document.querySelectorAll("img").forEach(img => {
+
+        img.loading = img.loading || "lazy";
+
+        img.addEventListener("error", () => {
+
+            img.classList.add("image-error");
+
+        });
+
+    });
+
+
+    /* ================= SMOOTH ANCHOR SCROLL ================= */
+
+    document.querySelectorAll(
+        'a[href^="#"]'
+    ).forEach(link => {
+
+        link.addEventListener("click", event => {
+
+            const targetId = link.getAttribute("href");
+
+            if (!targetId || targetId === "#") return;
+
+            const target = document.querySelector(targetId);
+
+            if (!target) return;
+
+            event.preventDefault();
+
+            target.scrollIntoView({
+
+                behavior: prefersReducedMotion
+                    ? "auto"
+                    : "smooth",
+
+                block: "start"
+
+            });
+
+        });
+
+    });
+
+
+    /* ================= INITIALIZATION ================= */
+
+    console.log(
+        "%c MAYUKA M | PORTFOLIO LOADED SUCCESSFULLY ",
+        "background:#15803d;color:white;padding:10px;font-weight:bold;border-radius:5px;"
+    );
 
 });
